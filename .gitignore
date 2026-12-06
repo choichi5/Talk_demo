@@ -1,0 +1,11 @@
+.drafts/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+config/*.local.json
+config/*.local.json.*
+*.log
+node_modules/
+artifacts/private/

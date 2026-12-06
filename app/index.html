@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b2c7d9">
+<title>민원 핑퐁 종결자 · Talk Demo</title>
+<link rel="icon" href="/avatar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11c0 4.5-4.1 8-9 8H8l-5 3 1.5-6C2.9 14.7 3 12.9 3 11c0-4.4 4-8 9-8s9 3.6 9 8Z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M8 9h.01M16 9h.01"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="m10 3-1 3-3 1-3 3 2 2-1 4 3 1 2 4 3-1 3 1 2-4 3-1-1-4 2-2-3-3-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C9 1 2 7 5 15s17 2 15-12ZM3 22 15 10"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8M8 16h8"/></symbol>
+</defs></svg>
+
+<main class="stage">
+<header class="workbar">
+  <div class="workbar-brand"><svg class="icon"><use href="#i-chat"/></svg><strong>민원 핑퐁 종결자</strong><span class="workbar-note">Preview</span></div>
+  <div class="workbar-actions"><span id="mode-badge" class="mode-badge"><i></i>로컬 데모</span><button id="view-toggle" class="subtle-btn" title="모바일 보기"><svg class="icon"><use href="#i-phone"/></svg><span>모바일 보기</span></button><button id="settings-top" aria-label="연결 설정" class="subtle-btn"><svg class="icon"><use href="#i-gear"/></svg><span>연결 설정</span></button></div>
+</header>
+
+<section class="messenger" aria-label="민원 핑퐁 종결자 채팅 데모">
+<nav class="rail" aria-label="메신저 메뉴">
+  <button id="nav-profile" class="rail-button" aria-label="친구" title="친구"><svg class="icon"><use href="#i-person"/></svg></button>
+  <button id="nav-chat" class="rail-button selected" aria-label="채팅" title="채팅"><svg class="icon"><use href="#i-chat"/></svg><i class="nav-dot"></i></button>
+  <button id="nav-new" class="rail-button" aria-label="새 대화" title="새 대화"><svg class="icon"><use href="#i-plus"/></svg></button>
+  <div class="rail-bottom"><button id="nav-download" class="rail-button" aria-label="대화 저장" title="대화 저장"><svg class="icon"><use href="#i-download"/></svg></button><button id="nav-settings" class="rail-button" aria-label="연결 설정" title="연결 설정"><svg class="icon"><use href="#i-gear"/></svg></button><img src="/avatar.svg" alt="" class="rail-avatar"></div>
+</nav>
+
+<aside class="chat-list">
+  <div class="list-header"><h1 id="list-title">채팅</h1><div><button id="list-search-toggle" class="icon-btn" aria-label="채팅 목록 검색" title="검색"><svg class="icon"><use href="#i-search"/></svg></button><button id="list-new" class="icon-btn" aria-label="새 대화 시작" title="새 대화"><svg class="icon"><use href="#i-plus"/></svg></button></div></div>
+  <div id="list-search-wrap" class="list-search" hidden><input id="list-search" type="search" placeholder="이름으로 검색" aria-label="채팅 이름 검색"></div>
+  <div id="contact-row" class="contact-row" tabindex="0" role="button" aria-label="민원 핑퐁 종결자 대화 열기">
+    <img class="avatar avatar-list" src="/avatar.svg" alt="">
+    <div class="contact-info"><div class="contact-title"><strong>민원 핑퐁 종결자</strong><span id="contact-time">지금</span></div><p id="contact-preview">어디에, 무엇을 요청할지 함께 정리해요.</p><span class="contact-label">생활민원 도우미</span></div>
+  </div>
+  <p id="no-contact" class="no-contact" hidden>검색 결과가 없어요.</p>
+  <div class="sidebar-examples"><p class="small-heading">이렇게 시작해 보세요</p><button data-example="tree"><svg class="icon"><use href="#i-leaf"/></svg><span>가로수가 쓰러졌어요</span><svg class="icon small"><use href="#i-chevron"/></svg></button><button data-example="road"><svg class="icon"><use href="#i-chat"/></svg><span>보도블록이 깨졌어요</span><svg class="icon small"><use href="#i-chevron"/></svg></button><button data-example="noise"><svg class="icon"><use href="#i-chat"/></svg><span>공사장 소음이 심해요</span><svg class="icon small"><use href="#i-chevron"/></svg></button><button data-example="reply"><svg class="icon"><use href="#i-file"/></svg><span>기관에서 답변을 받았어요</span><svg class="icon small"><use href="#i-chevron"/></svg></button></div>
+  <div class="sidebar-foot"><div class="status-line"><i id="status-dot"></i><span id="sidebar-status">편하게 체험해 보세요</span></div><p>현재는 예시 답변을 보여주는 데모입니다.<br>실제 기관에 접수되지 않습니다.</p></div>
+</aside>
+
+<section class="chat-room" aria-label="대화">
+  <header class="room-header"><div class="room-person"><img class="avatar header-avatar" src="/avatar.svg" alt=""><div><div class="room-name"><h2>민원 핑퐁 종결자</h2><button id="favorite" class="star-btn" aria-label="즐겨찾기" aria-pressed="false" title="즐겨찾기"><svg class="icon"><use href="#i-star"/></svg></button></div><p>생활민원 · 기관 회신 대응</p></div></div><div class="room-actions"><button id="message-search-toggle" class="icon-btn" aria-label="대화 내용 검색" title="대화 검색"><svg class="icon"><use href="#i-search"/></svg></button><button id="menu-toggle" class="icon-btn" aria-label="대화 메뉴" aria-expanded="false" title="대화 메뉴"><svg class="icon"><use href="#i-menu"/></svg></button></div></header>
+  <div id="message-search-wrap" class="message-search" hidden><svg class="icon small"><use href="#i-search"/></svg><input id="message-search" type="search" placeholder="대화 내용 검색" aria-label="대화에서 찾기"><span id="search-count"></span><button id="search-prev" class="text-btn" aria-label="이전 검색 결과">↑</button><button id="search-next" class="text-btn" aria-label="다음 검색 결과">↓</button><button id="search-close" class="icon-btn" aria-label="검색 닫기"><svg class="icon small"><use href="#i-close"/></svg></button></div>
+  <div class="demo-notice" id="demo-notice"><span class="notice-dot"></span><span>데모 대화 · 실제 에이전트 미연결</span></div>
+  <div id="transcript" class="transcript" role="log" aria-live="polite" aria-relevant="additions" aria-label="대화 내용"></div>
+  <button id="scroll-bottom" class="scroll-bottom" aria-label="최신 메시지로 이동" hidden><svg class="icon"><use href="#i-arrow"/></svg></button>
+  <div id="example-tray" class="tray example-tray" hidden><strong>예시 질문</strong><div><button data-example="tree">가로수</button><button data-example="road">보도블록</button><button data-example="noise">소음·먼지</button><button data-example="reply">받은 답변</button><button data-example="supplement">보완 요청</button></div></div>
+  <div id="emoji-tray" class="tray emoji-tray" aria-label="이모지 선택" hidden></div>
+  <form id="composer" class="composer"><label class="sr-only" for="message-input">메시지 입력</label><textarea id="message-input" placeholder="메시지를 입력하세요" rows="3" maxlength="10000"></textarea><div class="composer-bottom"><div class="composer-tools"><button id="examples-toggle" type="button" class="icon-btn" aria-label="예시 질문 열기" title="예시 질문"><svg class="icon"><use href="#i-plus"/></svg></button><button id="emoji-toggle" type="button" class="icon-btn" aria-label="이모지 선택" title="이모지"><svg class="icon"><use href="#i-smile"/></svg></button><span id="composer-hint">Enter 전송 · Shift+Enter 줄바꿈</span></div><div class="send-group"><span id="char-count" hidden></span><button id="send-button" class="send-button" type="submit" disabled>전송</button></div></div></form>
+  <aside id="room-menu" class="room-menu" aria-label="대화 메뉴" hidden><div class="menu-heading"><strong>대화 정보</strong><button id="menu-close" class="icon-btn" aria-label="메뉴 닫기"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="menu-profile"><img src="/avatar.svg" class="avatar" alt=""><strong>민원 핑퐁 종결자</strong><p>생활 속 불편부터 받은 답변까지</p></div><button id="menu-save" class="menu-row"><svg class="icon"><use href="#i-download"/></svg>대화 저장</button><button id="menu-font" class="menu-row"><span class="font-symbol">가</span><span id="font-label">글자 크게 보기</span></button><button id="menu-new" class="menu-row"><svg class="icon"><use href="#i-plus"/></svg>새 대화 시작</button><button id="menu-settings" class="menu-row"><svg class="icon"><use href="#i-gear"/></svg>에이전트 연결 설정</button><p class="menu-disclaimer">카카오톡과 유사하게 만든 독립 UI 데모입니다. 카카오의 공식 서비스가 아닙니다.</p></aside>
+</section>
+</section>
+<footer class="page-footer">NoSlopPlz <span>·</span> 카카오톡 스타일의 독립 데모</footer>
+</main>
+
+<dialog id="settings-dialog" class="settings-dialog"><form id="settings-form"><header class="dialog-header"><div><span class="eyebrow">CONNECTION</span><h2>에이전트 연결</h2></div><button type="button" class="icon-btn" data-close="settings-dialog" aria-label="설정 닫기"><svg class="icon"><use href="#i-close"/></svg></button></header><p class="dialog-description">지금은 API 없이 데모를 체험할 수 있어요.<br>배포가 끝나면 이곳에서 실제 에이전트를 연결해 주세요.</p><label class="field-label" for="mode">실행 모드</label><select id="mode"><option value="demo">로컬 데모 — 예시 답변</option><option value="live">배포 에이전트 — 실제 API 호출</option></select><label class="field-label" for="endpoint">운영 엔드포인트</label><input id="endpoint" type="url" placeholder="https://…/agent/v1/run" autocomplete="off"><label class="field-label" for="api-key">API 키</label><input id="api-key" type="password" placeholder="배포 후 입력" autocomplete="off"><p class="config-note">설정은 이 PC의 <code>config/agent.local.json</code>에 저장됩니다. 이 파일은 Git에서 제외됩니다.</p><p id="settings-error" class="form-error" role="alert"></p><footer class="dialog-actions"><button type="button" class="secondary-button" data-close="settings-dialog">취소</button><button id="settings-save" type="submit" class="primary-button">설정 저장</button></footer></form></dialog>
+<dialog id="reset-dialog" class="reset-dialog"><h2>새 대화를 시작할까요?</h2><p>현재 대화가 지워집니다.<br>필요한 내용은 먼저 ‘대화 저장’으로 보관해 주세요.</p><div class="dialog-actions"><button class="secondary-button" data-close="reset-dialog">취소</button><button id="confirm-reset" class="primary-button">새 대화</button></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
